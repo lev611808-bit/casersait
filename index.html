@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CASERSAITT — WINTER UPDATE2</title><style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#24466f,#101a32 72%);color:#f4f7ff;font:700 16px/1.35 "Trebuchet MS",sans-serif}
+main{max-width:460px;margin:auto;padding:12px 12px 30px}header{display:flex;justify-content:space-between;align-items:center}h2{margin:12px 0}
+button,input,select{font:inherit;color:#14213d;border:3px solid #14213d;border-radius:12px;padding:10px;background:#fffdf5}
+button{box-shadow:0 4px 0 #14213d}button:disabled{opacity:.4}input,select{width:100%;margin:6px 0;min-width:0}
+.on{background:#ffc933}.go{background:#ff5a4f;width:100%;margin-top:10px}
+.box{background:#f4f7ff;color:#14213d;border:3px solid #14213d;border-radius:8px 24px;box-shadow:5px 5px 0 #14213d;padding:14px;margin:12px 0}
+.g{display:grid;grid-template-columns:repeat(var(--n,2),1fr);gap:9px;margin:10px 0}
+.big{text-align:center;font-size:46px;margin:14px 0}#msg{text-align:center;min-height:22px}
+#wheel{width:220px;height:220px;border-radius:50%;border:5px solid #14213d;margin:20px auto;position:relative}
+#arm{position:absolute;inset:0}#arm:after{content:"▼";position:absolute;top:-22px;left:calc(50% - 12px);font-size:24px}
+.menu button{height:92px;border-radius:8px 24px;font-size:17px}.menu button:nth-child(-n+5){background:#ffc933}
+#sky{height:240px;background:#14213d;border-radius:16px;position:relative;overflow:hidden;color:#fff}#rk{position:absolute;left:5%;bottom:5%;font-size:44px}
+#reel{overflow:hidden;position:relative;border:3px solid #14213d;border-radius:12px;margin:12px 0}#strip{display:flex;width:max-content}#strip div{width:80px;text-align:center;font-size:40px;padding:12px 0}#reel:after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:4px solid #ff5a4f}
+.fx{position:fixed;top:-40px;font-size:30px;pointer-events:none;animation:fall 2.5s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.hero{background:linear-gradient(160deg,#4a7fb5,#14213d);color:#fff;border-radius:24px;padding:16px;text-align:center;margin:12px 0}.luck{background:linear-gradient(135deg,#3b23a8,#8b5cf6)}
+#field{height:250px;position:relative;overflow:hidden;border-radius:16px;background:linear-gradient(#14213d 55%,#c58247 55%)}
+.man{position:absolute;left:12%;bottom:18px;width:54px;height:120px}.man i{position:absolute;display:block;box-shadow:inset -7px -5px 10px #0006,inset 4px 3px 8px #fff6}
+.head{width:36px;height:36px;border-radius:50%;background:#f1c27d;left:9px;top:0}.body{width:44px;height:48px;border-radius:16px;background:var(--t);left:5px;top:35px}
+.leg{width:17px;height:42px;border-radius:8px;background:#27345c;left:8px;top:78px;transform-origin:top}.leg+.leg{left:29px}.arm{width:13px;height:44px;border-radius:7px;background:var(--t);left:43px;top:40px;transform-origin:top;transform:rotate(-30deg)}
+#ball{position:absolute;left:30%;bottom:20px;font-size:38px}#goal{position:absolute;right:6%;top:30px;font-size:80px}
+.roll{display:inline-block;animation:tumble .5s linear infinite}@keyframes tumble{25%{transform:translateY(-35px) rotate(90deg) scale(1.3)}50%{transform:rotate(180deg)}75%{transform:translateY(-18px) rotate(270deg)}100%{transform:rotate(360deg)}}
+#rk{will-change:transform}#keeper{position:absolute;right:13%;top:65px;font-size:50px}
+
+.hero.spring{background:linear-gradient(135deg,#102b50,#27649a 55%,#9bd8ff);color:#fff;border:3px solid #d8efff;box-shadow:5px 5px 0 #08172c}
+.winter-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.winter-menu button{min-height:76px;border-radius:18px;background:linear-gradient(145deg,#f8fcff,#bfe6ff);color:#14213d;font-size:16px}.winter-menu button:nth-child(3n){background:linear-gradient(145deg,#dceaff,#9bbce9)}.winter-banner{background:linear-gradient(135deg,#09182d,#183d69,#3879a8);border:2px solid #c7e9ff;color:#fff;text-shadow:0 2px 5px #0006}
+.hero.luck{background:linear-gradient(135deg,#164e63,#0f766e,#65a30d)}
+.dice-stage{height:170px;display:flex;align-items:center;justify-content:center;gap:28px;perspective:700px;background:linear-gradient(145deg,#d8f7e8,#fff3c4);border:3px solid #14213d;border-radius:18px}
+.die3d{font-size:76px;display:inline-block;filter:drop-shadow(5px 8px 2px #14213d55);transform-style:preserve-3d}
+.die3d.spin{animation:diceMega 1.55s cubic-bezier(.12,.8,.18,1)}
+@keyframes diceMega{0%{transform:translateY(0) rotateX(0) rotateY(0) scale(.7)}18%{transform:translateY(-48px) rotateX(260deg) rotateY(180deg) scale(1.25)}42%{transform:translateY(12px) rotateX(610deg) rotateY(460deg) scale(.9)}67%{transform:translateY(-25px) rotateX(900deg) rotateY(760deg) scale(1.15)}100%{transform:translateY(0) rotateX(1080deg) rotateY(1080deg) scale(1)}}
+.jackpot{animation:jackpot .65s ease-in-out infinite alternate}
+@keyframes jackpot{from{transform:scale(1);filter:drop-shadow(0 0 0 #ffcf33)}to{transform:scale(1.13);filter:drop-shadow(0 0 18px #ffcf33)}}
+.case-card{background:#e8f4ff;border:2px solid #17634c;border-radius:15px;padding:9px;min-height:68px}
+</style></head><body><main><header><button onclick="go('home')">🏠 Меню</button><button class="on" id="bal"></button></header><div id="app"></div><p id="msg"></p><p style="text-align:center;font-size:13px">Демо-игра. Очки виртуальные и не имеют денежной ценности. Промокоды и ежедневные награды действуют только в этом браузере.</p></main><script>
+let S={bal:0,name:'Игрок',inv:[],adv:{},promo:{},used:[],code:''},busy=false,page='home',bet=10,owner=false,pick={};
+try{Object.assign(S,JSON.parse(localStorage.getItem('cs2w_spring_v1')||'{}'))}catch(e){}
+const $=i=>document.getElementById(i),rnd=n=>Math.floor(Math.random()*n),r2=n=>Math.round(n*100)/100;
+const save=()=>{try{localStorage.setItem('cs2w_spring_v1',JSON.stringify(S))}catch(e){}$('bal').textContent='🪙 '+S.bal};
+const say=t=>$('msg').textContent=t,add=n=>{S.bal=r2(S.bal+n);save()};
+const B=(t,c,cls='')=>`<button class="${cls}" onclick="${c}">${t}</button>`;
+const G=(h,n=2)=>`<div class="g" style="--n:${n}">${h}</div>`;
+const esc=t=>String(t).replace(/[<>&"]/g,c=>'&#'+c.charCodeAt(0)+';');
+function lock(v){busy=v;document.querySelectorAll('button:not(.live),input,select').forEach(e=>e.disabled=v)}
+function take(){bet=r2(+($('bet')||{}).value||0);if(busy)return 0;if(!(bet>0)||bet>S.bal){say(bet>0?'Не хватает очков':'Введи ставку');return 0}add(-bet);lock(true);say('');return bet}
+function end(x){const w=r2(bet*x);S.g=(S.g||0)+1;if(x>1){S.w=(S.w||0)+1;S.rec=Math.max(S.rec||0,w)}add(w);lock(false);say(w?'Выигрыш '+w:'Проигрыш '+bet)}
+function chips(){return G([10,20,25,50,100,'Всё'].map(v=>B(v,`$('bet').value=${v==='Всё'?'S.bal':v}`)).join(''),3)+`<input id="bet" type="number" inputmode="decimal" value="${bet}" placeholder="Своя ставка">`}
+function sel(k,list){pick[k]??=0;return G(list.map((t,i)=>B(t,`choose('${k}',${i},this)`,pick[k]==i?'on':'')).join(''))}
+function choose(k,i,b){pick[k]=i;if(k=='sp')scene();[...b.parentNode.children].forEach(x=>x.className=x==b?'on':'')}
+const big=t=>`<div class="big" id="scr">${t}</div>`,play=(t,f)=>chips()+B(t,f,'go');
+function anim(f,done){let n=0,t=setInterval(()=>{f();if(++n>12){clearInterval(t);done()}},80)}
+
+const names={cubes:'🎲 Кубы',color:'🎨 Колор дайсы',rocket:'🚀 Ракета',mines:'💣 Мины',sport:'🏀 Спорт',cases:'📦 Кейсы',upg:'⬆️ Апгрейд',inv:'🎒 Инвентарь',advent:'🎄 Адвент',profile:'👤 Профиль',panel:'⚙️ Моя панель'};
+const die=n=>'⚀⚁⚂⚃⚄⚅'[n],colors=['🔴','🔵','🟢','🟡','🟣','🟠'];
+const cases=[];
+const mk=(n,p,e='🎁🎈🎀🌟')=>[n,p,[...e].slice(0,4).map((x,i)=>[x,Math.round(p*[.3,.7,1.5,4][i])]),[65,25,8,2]];
+const base=[
+ ['Снежный',10,'🍬🧦⛄🎁'],['Ёлочный',50,'🔔🦌🛷👑'],['Королевский',100,'🕯️🎅💎🐉🏰'],['Arsen',150,'🧢⌚🚗🏆'],['Фруктовый',20,'🍏🍌🍓🍍'],
+ ['Морской',40,'🐚🐟🐬🐳'],['Космос',75,'🌑🌍🌟🚀'],['Спортивный',125,'🎾🏀🥇🏆'],['Легенда',500,'🔮🦄🐲👑'],['Лесной',30,'🍄🌳🦊🦌'],
+ ['Огненный',60,'🔥🌋☄️🐉'],['Ледяной',80,'❄️🧊🦭👑'],['Неоновый',90,'💚💜⚡🌟'],['Пиратский',110,'🪙🦜⚓💎'],['Драконий',200,'🥚🐲🔥👑'],
+ ['Сладкий',15,'🍭🍩🍫🍰'],['Пиксельный',35,'👾🎮🕹️💎'],['Золотой',250,'🥇💰👑🏆'],['Теневой',175,'🌑🦇🖤👑'],['Радужный',130,'🌈🦄✨💎'],
+ ['Весенний',25,'🌷🌱🐝🌺'],['Цветочный',45,'🌼🌸🌻🌹'],['Садовый',55,'🍀🌿🪴🌳'],['Пасхальный',70,'🥚🐣🐰🌟'],['Бабочки',95,'🦋🌷🌈💎'],
+ ['Музыкальный',65,'🎵🎸🎧🎤'],['Кулинарный',85,'🍕🍔🍟🍰'],['Космический кот',120,'🐱🌙🪐🚀'],['Монстр',140,'👹👻👾🐲'],['Сокровища',300,'🗝️🪙💎👑'],
+ ['Пляжный',40,'🏖️🐚🕶️🌴'],['Горный',75,'⛰️🦅🏕️💎'],['Аркадный',100,'🕹️👾🎯🏆'],['Молния',160,'⚡🌩️🔋🌟'],['Корона',350,'👑💍💎🏆'],
+ ['Мини',12,'🐥🐸🐹🐼'],['Мемный',22,'😂😎🤡💀'],['Стикер',50,'🐸🐱🐼🦊'],['Сияние',180,'✨🌟💫💎'],['Тайный',400,'🎭🗝️🔮👑'],
+ ['Арсенал',220,'🛡️⚔️🏹🏆'],['Праздник',90,'🎉🎈🎊🎁'],['Северный',115,'🧭🐻‍❄️🌌💎'],['Дикий',145,'🦁🐯🐺🐉'],['Император',500,'🏛️👑💎🐉'],
+ ['Весенняя мечта',33,'🌸🦋🌷✨'],['Зелёный мир',58,'🌳🍀🐢💚'],['Солнечный',88,'☀️🌻🌞🏆'],['Фантазия',190,'🧚🦄🪄💎'],['Суперлегенда',600,'🌠🐲👑💎']
+]
+for(const [name,price,icons] of base){const c=mk(name,price,icons);c[3]=[85,13,1.8,.2];cases.push(c)}
+if(S.customCase)cases[49]=S.customCase;
+
+
+const V={
+home:()=>`<div class="hero winter-banner"><h2>❄️ WINTER UPDATE2 IN</h2><h2 id="cd">19d 20h 00m 00s</h2><p>Новые кейсы • ежедневные подарки • зимние события</p></div><div class="hero luck"><h2>⛄ ЗИМНИЙ МИР CASERSAITT</h2>Собирай коллекцию, открывай подарки и играй в мини-игры`+G([[S.g||0,'игр'],[S.w||0,'побед'],[S.rec||0,'рекорд']].map(a=>`<div><h2>${a[0]}</h2>${a[1]}</div>`).join(''),3)+`</div><div class="box">👤 ${esc(S.name)}<br>Твой реферал<h2>${S.ref}</h2>${B('Скопировать реферал','copyId()')}</div><div class="g" style="--n:2">${B('📤 Вывести',"contactAdmin('вывод')",'go')}${B('➕ Пополнить',"contactAdmin('пополнение')",'go')}</div><div class="winter-menu">${B('🎁 Ежедневный кейс',"go('cases')")}${B('🎟️ Промокоды и рефералы',"go('promo')")}${B('📦 Все кейсы',"go('cases')")}${B('🎒 Инвентарь',"go('inv')")}${B('👤 Профиль',"go('profile')")}</div><h3>🎮 Мини-игры</h3><div class="winter-menu">`+['cubes','color','rocket','mines','sport','upg','advent','panel'].map(k=>B(names[k],`go('${k}')`)).join('')+'</div>', 
+
+panel:()=>owner?`<p>Текущий профиль: <b>${esc(S.name)}</b><br>Реферал: ${S.ref}<br>Баланс: ${S.bal} 🪙</p><p style="font-size:12px">Управление аккаунтами других игроков по реферальному коду требует общего сервера. Эта HTML-версия хранит данные только в браузере и не видит профили на чужих устройствах.</p><h3>Найти игрока по рефералу</h3><input id="targetref" placeholder="Реферальный код игрока">`+B('Проверить игрока','findPlayer()','go')+`<div id="targetresult"></div><h3>Выдать себе виртуальные очки</h3><input id="grant" type="number" min="1" placeholder="Сколько очков выдать">`+B('Выдать очки','grantCoins()','go')+`<h3>Выдать себе предмет</h3><input id="itemname" maxlength="24" placeholder="Название предмета / эмодзи"><input id="itemvalue" type="number" min="0" placeholder="Стоимость">`+B('Выдать предмет','grantItem()','go')+B('Обнулить мой баланс и вещи',"if(confirm('Обнулить свой баланс и инвентарь?')){S.bal=0;S.inv=[];save();go('panel')}",'go')+`<h3>Создать кейс</h3><input id="cn" placeholder="Название" maxlength="20"><input id="cp" type="number" min="10" max="500" placeholder="Цена">`+B('Создать кейс','newCase()','go')+B('Создать реферальный кейс','newReferralCase()','go')+`<h3>Создать промокод</h3><input id="pc" maxlength="20" placeholder="Промокод"><input id="pr" type="number" min="1" placeholder="Награда в виртуальных очках"><input id="pl" type="number" min="0" placeholder="Лимит активаций (0 = без лимита)">`+B('Создать промокод','createPromo()','go')+B('Выйти из панели',"owner=false;go('home')",'go'):'<input id="ac" type="password" placeholder="Код панели">'+B('Войти',"if($('ac').value=='ARSEN_ADMIN'){owner=true;go('panel')}else say('Неверный код')",'go'),
+cubes:()=>sel('cube',['Обычный: больше','Cursed: меньше'])+'<div class="dice-stage"><span class="die3d" id="d1">⚀</span><span class="die3d" id="d2">⚁</span></div>'+chips()+B('🎲 Бросить кубики','cubes()','go'),
+color:()=>sel('col',colors)+big('🔴🔵🟡')+'<p>Совпадения: 1 — x2, 2 — x3, 3 — x5</p>'+play('Бросить 3 кубика','color()'),
+rocket:()=>'<div id="sky"><div class="big" id="scr">x1.00</div><div id="rk">🚀</div></div>'+chips()+'<button class="go live" id="rb" onclick="rocket()">Запустить</button>',
+mines:()=>'<p>Выбери количество бомб:</p><select id="mineCount"><option value="3">3 бомбы</option><option value="5" selected>5 бомб</option><option value="10">10 бомб</option><option value="20">20 бомб</option></select><div class="g" style="--n:5">'+[...Array(25)].map((_,i)=>`<button class="live" id="c${i}" onclick="cell(${i})">❔</button>`).join('')+'</div>'+chips()+'<button class="go live" id="mb" onclick="mines()">Начать</button>',
+sport:()=>sel('sp',['🏀 Баскетбол x1.5','⚽ Футбол x1.5'])+'<div id="field"></div>'+sel('dir',['⬅️ Влево','➡️ Вправо'])+play('Играть','sport()'),
+cases:()=>{pick.sec??=0;return B('🎁 ЕЖЕДНЕВНЫЙ КЕЙС — бесплатно','openDailyCase()','go')+G([...Array(10)].map((_,i)=>B('Раздел '+(i+1),`pick.sec=${i};go('cases')`,pick.sec==i?'on':'')).join(''),2)+'<p>В каждом разделе по 5 кейсов</p>'+G(cases.slice(pick.sec*5,pick.sec*5+5).map((c,j)=>`<button class="case-card" onclick="cur=${pick.sec*5+j};go('box')">📦 ${c[0]}<br>${c[1]} 🪙</button>`).join(''),1)},
+box:()=>{const c=cases[cur];return `<h2>${c[0]}</h2><div id="reel"><div id="strip">${c[2].map(x=>'<div>'+x[0]+'</div>').join('')}</div></div>`+B('Крутить за '+c[1]+' 🪙','openCase()','go')+'<p>'+c[2].map((x,j)=>x[0]+' '+x[1]+' 🪙 — '+c[3][j]+'%').join('<br>')+'</p>'+B('← Все кейсы',"go('cases')")},
+upg:()=>`<p>Что улучшаем</p><select id="src" onchange="wheel()"><option value="-1">Очки (ставка ниже)</option>${S.inv.map((x,i)=>`<option value="${i}">${x[0]} ${x[1]} 🪙</option>`).join('')}</select><p>Цель</p><select id="mul" onchange="wheel()">${[1.5,2,3,5,10].map(x=>`<option value="${x}">x${x}</option>`).join('')}</select><div id="wheel"><div id="arm"></div></div><p id="ch" style="text-align:center"></p>`+play('Улучшить','upgrade()'),
+inv:()=>S.inv.length?B('Продать всё ('+r2(S.inv.reduce((a,x)=>a+x[1],0))+' 🪙)','sellAll()','go')+S.inv.map((x,i)=>`<div class="box">${x[0]} ${x[1]} 🪙 ${B('Продать',`sell(${i})`)}</div>`).join(''):'<p>Пусто. Открой кейс, чтобы получить вещь.</p>'+B('К кейсам',"go('cases')",'go'),
+advent:()=>{const now=new Date();return '<p>13–15 декабря бесплатно. С 16 декабря по 5 января — 25 🪙, выпадает от 5 до 20.</p>'+G([...Array(24)].map((_,i)=>{const d=new Date(2026,11,13+i),k=d.toDateString(),today=k==now.toDateString();return `<button ${today&&!S.adv[k]?'class="on"':'disabled'} onclick="advent(${i})">${d.getDate()}.${d.getMonth()+1}<br>${S.adv[k]?'✅':today?'🎁':'🔒'}</button>`}).join(''),4)},
+profile:()=>`<input id="nm" value="${esc(S.name)}" maxlength="20">`+B('Сохранить имя',"S.name=$('nm').value||'Игрок';save();say('Сохранено')",'go')+`<h3>Активировать промокод</h3><input id="promoInput" maxlength="20" placeholder="Введи промокод">`+B('Активировать','redeemPromo()','go'),
+promo:()=>`<h3>🎟️ Промокоды</h3><input id="promoInput" maxlength="20" placeholder="Введи промокод">`+B('Активировать','redeemPromo()','go')+`<h3>👥 Рефералы</h3><p>Твой реферальный код:</p><div class="big">${S.ref}</div>`+B('Скопировать реферал','copyId()')+`<p>Поделись кодом с друзьями. В этой версии реферальная система пока работает как отображение кода; общий учёт приглашений требует сервера.</p>`};
+function go(p){if(busy)return;page=p;say('');$('app').innerHTML=`<h2>${names[p]||(p=='box'?'📦 Кейс':'❄️ Мини-игры')}</h2><div class="box">${V[p]()}</div>`;if(p=='upg')wheel();if(p=='sport')scene()}
+function cubes(){if(!take())return;let a=0,b=1;const e1=$('d1'),e2=$('d2');e1.classList.add('spin');e2.classList.add('spin');let n=0;const t=setInterval(()=>{a=rnd(6);b=rnd(6);e1.textContent=die(a);e2.textContent=die(b);if(++n>=14){clearInterval(t);e1.classList.remove('spin');e2.classList.remove('spin');const win=pick.cube?a<b:a>b;end(win?1.9:0)}},110)}
+
+function color(){if(!take())return;let r;anim(()=>{r=[rnd(6),rnd(6),rnd(6)];$('scr').textContent=r.map(i=>colors[i]).join('')},()=>end([0,2,3,5][r.filter(i=>i==pick.col).length]))}
+let rm=0,fly=0;function rocket(){const b=$('rb');if(fly){cancelAnimationFrame(fly);fly=0;b.textContent='Запустить';end(rm);return}if(!take())return;const top=Math.min(20,Math.max(1,.96/(1-Math.random()))),t0=performance.now();rm=1;b.textContent='Забрать';
+const step=t=>{const sec=Math.max(0,t-t0)/1000,x=Math.min(20,Math.exp(sec*.22)),k=Math.min(1,sec/Math.max(.01,Math.log(top)/.22)),r=$('rk');r.style.transform=`translate3d(${k*($('sky').clientWidth-80)}px,${-k*170}px,0)`;if(x>=top){fly=0;b.textContent='Запустить';$('scr').textContent='💥 x'+top.toFixed(2);r.textContent='💥';end(0);return}rm=Math.floor(x*100)/100;$('scr').textContent='x'+rm.toFixed(2);if(x>=20){fly=0;b.textContent='Запустить';$('scr').textContent='🌟 x20';end(20);return}fly=requestAnimationFrame(step)};$('rk').style.transform='';$('rk').textContent='🚀';fly=requestAnimationFrame(step)}
+let M=null;function mines(){if(M){if(M.n)stop(M.x);return}if(!take())return;const count=+$('mineCount').value||5;M={b:new Set(),o:new Set(),n:0,x:1,count};while(M.b.size<count)M.b.add(rnd(25));for(let i=0;i<25;i++)$('c'+i).textContent='❔';$('mb').textContent='Открой клетку';$('mineCount').disabled=true}
+function cell(i){if(!M||M.o.has(i))return;M.o.add(i);if(M.b.has(i))return stop(0);$('c'+i).textContent='💎';const safe=25-M.count;let probability=1;for(let j=0;j<M.n+1;j++)probability*=((safe-j)/(25-j));M.x=.96/probability;M.n++;$('mb').textContent='Забрать x'+M.x.toFixed(2);if(M.n===safe)stop(M.x)}
+function stop(x){if(!M)return;M.b.forEach(i=>$('c'+i).textContent='💣');M=null;$('mb').textContent='Начать';$('mineCount').disabled=false;end(x)}
+function scene(){const f=pick.sp;$('field').innerHTML=`<div id="goal">${f?'🥅':'🗑️'}</div>${f?'<div id="keeper">🧍‍♂️</div>':''}<div class="man" style="--t:${f?'#3d5afe':'#ff5a4f'}"><i class="leg"></i><i class="leg" id="kick"></i><i class="body"></i><i class="head"></i><i class="arm" id="hand"></i></div><div id="ball">${f?'⚽':'🏀'}</div>`}
+function sport(){if(!take())return;scene();const f=pick.sp,hit=f?Math.random()<.65:Math.random()<.48,W=$('field').clientWidth,dx=W*(hit?.48:.6),side=pick.dir?20:-20;
+$(f?'kick':'hand').animate([{transform:'rotate(0)'},{transform:`rotate(${f?50:-60}deg)`},{transform:`rotate(${f?-80:-160}deg)`},{transform:'rotate(0)'}],900);
+$('ball').animate([{transform:'none'},{transform:`translate(${dx/2}px,${f?-70+side:-200}px) rotate(360deg)`},{transform:`translate(${dx}px,${hit?(f?-130:-120):-40+side*3}px) rotate(720deg)`}],{duration:1400,delay:300,fill:'forwards',easing:'ease-in-out'});
+if(f)$('keeper').animate([{transform:'none'},{transform:`translate(${(hit?-side:side)*2}px,${hit?10:-20}px) rotate(${(hit?-side:side)*4}deg)`}],{duration:700,delay:900,fill:'forwards',easing:'ease-out'});
+setTimeout(()=>{end(hit?1.5:0);say((hit?(f?'ГОЛ! ':'Попал! '):'Мимо. ')+$('msg').textContent)},1800)}
+function openCase(){const c=cases[cur];if(busy)return;if(S.bal<c[1])return say('Не хватает очков');add(-c[1]);lock(true);say('');
+const roll=()=>{let p=Math.random()*100,j=0;while(p>=c[3][j])p-=c[3][j++];return c[2][j]},win=roll(),list=[...Array(36)].map((_,i)=>i==30?win:roll()),st=$('strip');
+S.inv.push([...win]);save();st.innerHTML=list.map(x=>'<div>'+x[0]+'</div>').join('');st.style.transition='none';st.style.transform='none';st.offsetWidth;st.style.transition='transform 4s cubic-bezier(.1,.7,.1,1)';st.style.transform=`translateX(${$('reel').clientWidth/2-2440}px)`;
+setTimeout(()=>{lock(false);say('Выпало '+win[0]+' за '+win[1]+' 🪙');if(win[1]==Math.max(...c[2].map(x=>x[1]))){say('🏆 ДЖЕКПОТ! '+win[0]+' '+win[1]+' 🪙');$('reel').classList.add('jackpot');jackpotFx(win[0])}},4100)}
+function sellAll(){add(r2(S.inv.reduce((a,x)=>a+x[1],0)));S.inv=[];save();go('inv')}
+function sell(i){const x=S.inv.splice(i,1)[0];add(x[1]);go('inv')}
+function wheel(){const p=95/$('mul').value;$('wheel').style.background=`conic-gradient(#35c98a 0 ${p}%,#ff5a4f 0)`;$('ch').textContent='Шанс '+p.toFixed(1)+'% — стрелка должна встать на зелёное'}
+function upgrade(){if(busy)return;const i=+$('src').value,m=+$('mul').value;let v;if((i<0?+$('bet').value:S.inv[i][1])*m>2000)return say('Самая дорогая вещь — 2000. Выбери множитель или ставку меньше');if(i<0){v=take();if(!v)return}else{v=S.inv.splice(i,1)[0][1];save();lock(true);say('')}
+const p=Math.random()*100,a=$('arm');a.style.transition='none';a.style.transform='rotate(0deg)';a.offsetWidth;a.style.transition='transform 3s cubic-bezier(.15,.8,.2,1)';a.style.transform=`rotate(${1440+p*3.6}deg)`;
+setTimeout(()=>{const win=p<95/m;if(win){S.inv.push(['🏆',r2(v*m)]);save()}lock(false);go('upg');say(win?'Успех! Приз '+r2(v*m)+' 🪙 в инвентаре':'Не повезло, ставка сгорела')},3100)}
+function advent(i){const d=new Date(2026,11,13+i),k=d.toDateString(),cost=i<3?0:25;if(S.adv[k]||k!=new Date().toDateString())return;if(S.bal<cost)return say('Нужно 25 🪙');const w=i==0?1:i==1?3:i==2?5+rnd(6):5+rnd(16);S.adv[k]=1;add(w-cost);go('advent');say('Подарок: '+w+' 🪙')}
+function newCase(){const n=$('cn').value.trim(),p=Math.floor(+$('cp').value);if(!n||p<10||p>500)return say('Укажи название и цену от 10 до 500');const c=mk(n,p);c[3]=[85,13,1.8,.2];S.customCase=c;cases[49]=c;save();pick.sec=9;go('panel');say('Кейс создан: он заменил пятый кейс в разделе 10')}
+function newReferralCase(){const n=$('cn').value.trim();if(!n)return say('Укажи название кейса');const c=mk('🎟️ '+n,0,'🎁💎🌟🏆');c.referral=true;S.customCase=c;cases[49]=c;save();pick.sec=9;go('panel');say('Реферальный кейс создан: он заменил пятый кейс в разделе 10')}
+
+function findPlayer(){const r=($('targetref').value||'').trim().toUpperCase(),out=$('targetresult');if(!r)return say('Введи реферальный код');if(r===String(S.ref).toUpperCase()){out.innerHTML='<p>Найден твой текущий профиль: '+esc(S.name)+', баланс '+S.bal+' 🪙</p><input id="otherGrant" type="number" min="0" placeholder="Новое количество очков">'+B('Установить баланс','setOwnBalance()','go')+B('Обнулить профиль','resetOwn()','go');return}out.textContent='Этот игрок не найден в локальном браузере. Чтобы искать и менять чужие аккаунты по рефералу, нужен сервер.'}
+function setOwnBalance(){const n=Math.floor(+$('otherGrant').value);if(!Number.isFinite(n)||n<0)return say('Введи 0 или больше');S.bal=n;save();go('panel');say('Баланс текущего профиля обновлён')}
+function resetOwn(){if(!confirm('Обнулить текущий профиль?'))return;S.bal=0;S.inv=[];save();go('panel');say('Текущий профиль обнулён')}
+
+function grantCoins(){const n=Math.floor(+$('grant').value);if(!(n>0)||n>1000000)return say('Введи число от 1 до 1 000 000');add(n);go('panel');say('Выдано '+n+' виртуальных очков')}
+function grantItem(){const n=$('itemname').value.trim(),v=Math.max(0,Math.floor(+$('itemvalue').value||0));if(!n)return say('Введи название предмета');S.inv.push([n,v]);save();go('panel');say('Предмет добавлен в твой инвентарь')}
+function createPromo(){const c=$('pc').value.trim().toUpperCase(),v=Math.floor(+$('pr').value),limit=Math.floor(+$('pl').value||0);if(!/^[A-Z0-9_-]{3,20}$/.test(c)||!(v>0)||v>1000000||limit<0)return say('Проверь код, награду и лимит');S.promo??={};if(S.promo[c])return say('Такой промокод уже есть');S.promo[c]={reward:v,limit:limit,activations:0,used:[]};save();go('panel');say('Промокод '+c+' создан. Лимит: '+(limit===0?'без ограничений':limit)+' активаций')}
+function redeemPromo(){const c=($('promoInput').value||'').trim().toUpperCase();if(!c)return say('Введи промокод');S.promo??={};if(!Object.prototype.hasOwnProperty.call(S.promo,c))return say('Промокод не найден');let item=S.promo[c];if(typeof item==='number')item=S.promo[c]={reward:item,limit:0,activations:0,used:[]};item.used??=[];const id=String(S.ref||'local');if(item.used.includes(id))return say('Ты уже активировал этот промокод');if(item.limit>0&&item.activations>=item.limit)return say('Лимит активаций промокода исчерпан');item.activations=(item.activations||0)+1;item.used.push(id);add(item.reward);go('profile');say('Промокод активирован: +'+item.reward+' 🪙')}
+
+function openDailyCase(){const today=new Date().toLocaleDateString('en-CA');S.dailyCase??='';if(S.dailyCase===today)return say('Ежедневный кейс уже открыт. Возвращайся завтра!');S.dailyCase=today;if(Math.random()<0.0001){S.inv.push(['❄️ Ледяной кристалл',500]);save();say('✨ НЕВЕРОЯТНО! Выпал редкий предмет стоимостью 500 виртуальных монет!');jackpotFx('❄️')}else{const n=1+rnd(3);add(n);say('🎁 Ежедневная награда: +'+n+' 🪙')}save()}
+function jackpotFx(icon){for(let i=0;i<42;i++){const e=document.createElement('div');e.className='fx';e.textContent=['❄️','✨','🎉',icon][i%4];e.style.left=rnd(95)+'vw';e.style.animationDelay=Math.random()+'s';document.body.append(e);setTimeout(()=>e.remove(),4000)}}
+function contactAdmin(kind){say(kind==='вывод'?'Чтобы оформить вывод, напиши @wiwiArsen в Telegram.':'Чтобы пополнить баланс, напиши @wiwiArsen в Telegram.');alert(kind==='вывод'?'Вывод: напиши @wiwiArsen в Telegram.':'Пополнение: напиши @wiwiArsen в Telegram.');}
+
+if(!S.winterEndV2){S.winterEndV2=Date.now()+(19*24+20)*60*60*1000;save()}function left(){const sec=Math.max(0,Math.floor((S.winterEndV2-Date.now())/1000)),d=Math.floor(sec/86400),h=Math.floor(sec%86400/3600),m=Math.floor(sec%3600/60),ss=sec%60;return `${d}d ${h}h ${String(m).padStart(2,'0')}m ${String(ss).padStart(2,'0')}s`}
+setInterval(()=>{const e=page==='home'&&$('cd');if(e)e.textContent=left()},1000);
+function copyId(){const v=String(S.ref);try{navigator.clipboard.writeText(v);say('Реферальный код скопирован')}catch(e){say('Твой реферал: '+v)}}
+function setNick(){const v=$('nk').value.trim();if(!v)return say('Введи ник');S.name=v;S.nick=1;save();go('home')}
+S.ref??=('ARS'+Math.random().toString(36).slice(2,8).toUpperCase());save();
+if(S.nick)go('home');else $('app').innerHTML='<div class="box"><h2>Как тебя зовут?</h2><input id="nk" maxlength="20" placeholder="Твой ник">'+B('Начать','setNick()','go')+'</div>';
+</script></body></html>
